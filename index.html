@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Gopal Karhale Portfolio
+    </title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: Arial;
+        }
+
+        html {
+
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            background: #0f172a;
+
+            color: white;
+
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+
+            position: fixed;
+
+            width: 100%;
+
+            height: 100%;
+
+            z-index: -1;
+
+            top: 0;
+
+            left: 0;
+        }
+
+        nav {
+
+            width: 100%;
+
+            padding: 18px 10%;
+
+            background: rgba(2,6,23,0.9);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: fixed;
+
+            top: 0;
+
+            z-index: 1000;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #38bdf8;
+        }
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            margin-left: 25px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+
+            color: #38bdf8;
+        }
+
+        header {
+
+            height: 100vh;
+
+            background: linear-gradient(
+                    135deg,
+                    rgba(15,23,42,0.95),
+                    rgba(29,78,216,0.85)
+            );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        .hero img {
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            border: 5px solid #38bdf8;
+
+            object-fit: cover;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s;
+        }
+
+        .hero img:hover {
+
+            transform: scale(1.08);
+
+            box-shadow:
+                    0 0 35px #38bdf8;
+        }
+
+        .hero h1 {
+
+            font-size: 55px;
+
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 20px;
+        }
+
+        .typing {
+
+            color: #38bdf8;
+
+            border-right: 3px solid #38bdf8;
+
+            padding-right: 5px;
+
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+
+            50% {
+
+                border-color: transparent;
+            }
+        }
+
+        .hero p {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            color: #cbd5e1;
+
+            line-height: 1.8;
+
+            font-size: 18px;
+        }
+
+        .buttons {
+
+            margin-top: 35px;
+        }
+
+        .buttons a {
+
+            text-decoration: none;
+
+            background: #38bdf8;
+
+            color: black;
+
+            padding: 14px 28px;
+
+            margin: 10px;
+
+            border-radius: 30px;
+
+            display: inline-block;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .buttons a:hover {
+
+            transform: scale(1.1);
+
+            background: white;
+        }
+
+        section {
+
+            padding: 90px 10%;
+        }
+
+        section h2 {
+
+            color: #38bdf8;
+
+            margin-bottom: 40px;
+
+            font-size: 38px;
+
+            text-align: center;
+        }
+
+        .skills,
+        .projects {
+
+            display: grid;
+
+            grid-template-columns:
+                    repeat(auto-fit,minmax(230px,1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+
+            background: rgba(30,41,59,0.9);
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                    0 10px 25px rgba(0,0,0,0.3);
+
+            transition: all 0.3s ease;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+
+            transform: translateY(-12px);
+
+            box-shadow:
+                    0 15px 35px rgba(56,189,248,0.5);
+
+            background: #334155;
+
+            cursor: pointer;
+        }
+
+        .card h3 {
+
+            margin-bottom: 15px;
+
+            color: white;
+
+            font-size: 24px;
+        }
+
+        .card p {
+
+            color: #cbd5e1;
+
+            line-height: 1.7;
+        }
+
+        .project-links a {
+
+            color: #38bdf8;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .contact-card {
+
+            background: rgba(30,41,59,0.9);
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            line-height: 2;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card p {
+
+            color: #cbd5e1;
+
+            font-size: 18px;
+        }
+
+        footer {
+
+            background: #020617;
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: gray;
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+
+                font-size: 40px;
+            }
+
+            .hero h2 {
+
+                font-size: 24px;
+            }
+
+            .nav-links {
+
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+
+    <div class="logo">
+
+        Gopal
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#skills">
+            Skills
+        </a>
+
+        <a href="#projects">
+            Projects
+        </a>
+
+        <a href="#certificates">
+            Certificates
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+    </div>
+
+</nav>
+
+<header id="home">
+
+    <div class="hero">
+
+        <img src="Gopal.jpg">
+
+        <h1>
+            Gopal Karhale
+        </h1>
+
+        <h2>
+
+            <span class="typing"></span>
+
+        </h2>
+
+        <p>
+
+            Passionate Java Backend Developer
+            focused on building real-world
+            Java, MySQL, JDBC and Backend
+            projects with professional UI
+            and strong problem solving skills.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href=
+               "https://github.com/gopal-karhale15"
+               target="_blank">
+
+                GitHub
+
+            </a>
+
+            <a href=
+               "https://www.linkedin.com/in/gopal-karhale1513"
+               target="_blank">
+
+                LinkedIn
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section id="skills">
+
+    <h2>
+        Skills
+    </h2>
+
+    <div class="skills">
+
+        <div class="card">
+
+            <h3>
+                Java
+            </h3>
+
+            <p>
+                Core Java,
+                OOPs,
+                Problem Solving
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                MySQL
+            </h3>
+
+            <p>
+                Database Design,
+                JDBC Connectivity
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                Git & GitHub
+            </h3>
+
+            <p>
+                Version Control,
+                Open Source Workflow
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                Backend
+            </h3>
+
+            <p>
+                Backend Development,
+                APIs,
+                Logic Building
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2>
+        Projects
+    </h2>
+
+    <div class="projects">
+
+        <div class="card">
+
+            <h3>
+                Student Management System
+            </h3>
+
+            <p>
+
+                Professional Java Swing
+                application with MySQL
+                database integration,
+                CRUD operations and
+                search functionality.
+
+            </p>
+
+            <br>
+
+            <div class="project-links">
+
+                <a href=
+                   "https://github.com/gopal-karhale15/Student-Management-System"
+                   target="_blank">
+
+                    View Project
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="certificates">
+
+    <h2>
+        Certificates
+    </h2>
+
+    <div class="projects">
+
+        <div class="card">
+
+            <h3>
+                Java Programming
+            </h3>
+
+            <p>
+
+                Completed Java Programming
+                fundamentals including OOPs,
+                loops, arrays and GUI concepts.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                MySQL Database
+            </h3>
+
+            <p>
+
+                Learned database connectivity,
+                SQL queries and JDBC integration
+                using MySQL.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                Git & GitHub
+            </h3>
+
+            <p>
+
+                Learned version control,
+                repositories, commits and
+                project hosting using GitHub.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2>
+        Contact
+    </h2>
+
+    <div class="contact-card">
+
+        <p>
+            📧 Email :
+            karhalegopal57@gmail.com
+        </p>
+
+        <p>
+            💼 LinkedIn :
+            linkedin.com/in/gopal-karhale1513
+        </p>
+
+        <p>
+            💻 GitHub :
+            github.com/gopal-karhale15
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    © 2026 Gopal Karhale |
+    Java Backend Developer
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+
+    const text =
+        "Java Backend Developer";
+
+    let index = 0;
+
+    function typeEffect() {
+
+        document.querySelector(
+            ".typing"
+        ).textContent += text.charAt(index);
+
+        index++;
+
+        if(index < text.length) {
+
+            setTimeout(
+                typeEffect,
+                120
+            );
+        }
+    }
+
+    typeEffect();
+
+    particlesJS("particles-js", {
+
+        particles: {
+
+            number: {
+
+                value: 80
+            },
+
+            color: {
+
+                value: "#38bdf8"
+            },
+
+            shape: {
+
+                type: "circle"
+            },
+
+            opacity: {
+
+                value: 0.5
+            },
+
+            size: {
+
+                value: 3
+            },
+
+            line_linked: {
+
+                enable: true,
+
+                distance: 150,
+
+                color: "#38bdf8",
+
+                opacity: 0.4,
+
+                width: 1
+            },
+
+            move: {
+
+                enable: true,
+
+                speed: 3
+            }
+        }
+    });
+
+</script>
+
+</body>
+
+</html>
